@@ -29,9 +29,14 @@ final class AlmacenArchivo implements Almacen
     public function __construct(string $archivo)
     {
         if (!is_dir(dirname($archivo))) {
-            mkdir(dirname($archivo), 0775, true);
+            @mkdir(dirname($archivo), 0775, true);
         }
-        $this->fp = fopen($archivo, 'c+');
+        $fp = @fopen($archivo, 'c+');
+        if ($fp === false) {
+            // Pasa en Vercel si no se configuraron las variables DB_* de Postgres.
+            throw new RuntimeException('No se puede guardar el sorteo en archivo y no hay base de datos configurada.');
+        }
+        $this->fp = $fp;
         flock($this->fp, LOCK_EX);
     }
 

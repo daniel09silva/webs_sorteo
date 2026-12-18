@@ -34,6 +34,12 @@ if (is_file(__DIR__ . '/.env')) {
         $env[trim($clave)] = trim(trim($valor), "\"'");
     }
 }
+// En Vercel no hay archivo .env: los datos vienen de las variables de entorno del proyecto.
+foreach (['DB_HOST', 'DB_PORT', 'DB_DATABASE', 'DB_USERNAME', 'DB_PASSWORD'] as $clave) {
+    if (!isset($env[$clave]) && getenv($clave) !== false) {
+        $env[$clave] = getenv($clave);
+    }
+}
 
 return [
     'anio' => 2026,

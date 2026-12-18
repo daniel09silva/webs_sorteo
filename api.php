@@ -113,7 +113,7 @@ try {
     $almacen = abrirAlmacen($config, $archivo);
 } catch (Throwable $e) {
     error_log('Amigo secreto, base de datos: ' . $e->getMessage());
-    responder(500, ['error' => 'base_de_datos', 'mensaje' => 'No se pudo conectar con la base de datos. Revisa los datos de "postgres" en config.php.']);
+    responder(500, ['error' => 'base_de_datos', 'mensaje' => 'No se pudo conectar con la base de datos. Revisa DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME y DB_PASSWORD (en .env o en las variables de entorno de Vercel).']);
 }
 
 function terminar(Almacen $almacen, ?array $guardar, int $codigo, array $datos): never
