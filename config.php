@@ -44,7 +44,7 @@ foreach (['DB_HOST', 'DB_PORT', 'DB_DATABASE', 'DB_USERNAME', 'DB_PASSWORD'] as 
 return [
     'anio' => 2026,
     'fecha_intercambio' => '24 de diciembre',
-    'presupuesto' => 'Hasta S/ 30',
+    'presupuesto' => 'Desde S/ 15',
 
     'participantes' => [
         'José',
