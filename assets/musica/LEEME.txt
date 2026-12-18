@@ -1,0 +1,10 @@
+Pon aquí la música de fondo con el nombre:
+
+    fondo.mp3
+
+(Si quieres otro nombre o formato, cambia 'musica' en config.php.
+ Formatos que funcionan en todos los celulares: .mp3 o .m4a)
+
+La música empieza cuando la persona toca la pantalla por primera vez
+(los celulares no dejan reproducir sonido antes de eso) y se puede apagar
+con el botón de la esquina inferior derecha.

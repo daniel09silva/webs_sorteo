@@ -1,0 +1,9 @@
+# Claves de la base de datos
+.env
+
+# Sorteo guardado (contiene las parejas)
+data/*
+!data/.htaccess
+
+# Archivos temporales
+.playwright-mcp/

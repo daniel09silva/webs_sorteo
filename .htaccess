@@ -1,0 +1,8 @@
+# Para cuando se sirva con Apache (Laragon): mismos bloqueos que router.php
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^(config|almacen|organizador|router)\.php$">
+    Require all denied
+</FilesMatch>
+RedirectMatch 404 /data(/|$)
